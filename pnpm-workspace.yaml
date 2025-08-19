@@ -9,3 +9,6 @@ onlyBuiltDependencies:
   - sharp
 
 useNodeVersion: 22.18.0
+injectWorkspacePackages: true
+syncInjectedDepsAfterScripts:
+  - build
