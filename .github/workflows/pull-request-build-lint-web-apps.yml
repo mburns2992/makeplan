@@ -19,11 +19,18 @@ on:
       - "**.json"
       - "!apps/api/**"
 
+concurrency:
+  group: pr-webapps-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-and-lint:
     name: Build and lint web apps
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      TURBO_TELEMETRY_DISABLED: "1"
     if: |
       github.event.pull_request.draft == false &&
       github.event.pull_request.requested_reviewers != null
@@ -31,24 +38,46 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version-file: ".nvmrc"
 
-      - name: Enable Corepack and pnpm
-        run: corepack enable pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Set up Node.js (restore pnpm cache)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "pnpm"
+          cache-dependency-path: "pnpm-lock.yaml"
+
+      - name: Restore Turbo/Next caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            .turbo
+            apps/*/.next/cache
+          key: ${{ runner.os }}-turbo-next-${{ hashFiles('pnpm-lock.yaml', 'turbo.json', '**/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-turbo-next-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Lint web apps
-        run: pnpm run check:lint
-
-      - name: Check format
-        run: pnpm run check:format
+      - name: Lint + format (affected only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          pnpm turbo run check:lint --filter="...[${BASE_SHA}]" &
+          pnpm turbo run check:format --filter="...[${BASE_SHA}]" &
+          wait
 
       - name: Build apps
-        run: pnpm run build
+        run: pnpm turbo run build --filter="...[${{ github.event.pull_request.base.sha }}]"

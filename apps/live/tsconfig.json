@@ -22,5 +22,5 @@
     "sourceRoot": "/"
   },
   "include": ["src/**/*.ts", "tsup.config.ts"],
-  "exclude": ["./dist", "./build", "./node_modules"]
+  "exclude": ["./dist", "./node_modules"]
 }
