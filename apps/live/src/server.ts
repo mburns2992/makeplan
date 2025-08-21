@@ -7,7 +7,7 @@ import helmet from "helmet";
 import { getHocusPocusServer } from "@/core/hocuspocus-server.js";
 // helpers
 import { convertHTMLDocumentToAllFormats } from "@/core/helpers/convert-document.js";
-import { logger, manualLogger } from "@/core/helpers/logger.js";
+import { logger, httpLogger } from "@/core/helpers/logger.js";
 // types
 import { TConvertDocumentRequestBody } from "@/core/types/common.js";
 
@@ -20,7 +20,8 @@ export class Server {
   constructor() {
     this.app = express();
     this.router = express.Router();
-    expressWs(this.app);
+    const wsInstance = expressWs(this.app);
+    wsInstance.applyTo(this.router);
     this.app.set("port", process.env.PORT || 3000);
     this.setupMiddleware();
     this.setupHocusPocus();
@@ -33,7 +34,7 @@ export class Server {
     // Middleware for response compression
     this.app.use(compression({ level: 6, threshold: 5 * 1000 }));
     // Logging middleware
-    this.app.use(logger);
+    this.app.use(httpLogger);
     // Body parsing middleware
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: true }));
@@ -44,7 +45,7 @@ export class Server {
 
   private async setupHocusPocus() {
     this.hocuspocusServer = await getHocusPocusServer().catch((err) => {
-      manualLogger.error("Failed to initialize HocusPocusServer:", err);
+      logger.error("Failed to initialize HocusPocusServer:", err);
       process.exit(1);
     });
   }
@@ -54,11 +55,12 @@ export class Server {
       res.status(200).json({ status: "OK" });
     });
 
-    this.router.ws("/collaboration", (ws: any, req: Request) => {
+    const basePath = process.env.LIVE_BASE_PATH || "/live";
+    this.app.ws(`${basePath}/collaboration`, (ws: any, req: Request) => {
       try {
         this.hocuspocusServer.handleConnection(ws, req);
       } catch (err) {
-        manualLogger.error("WebSocket connection error:", err);
+        logger.error(err, "WebSocket connection error:");
         ws.close();
       }
     });
@@ -81,7 +83,7 @@ export class Server {
           description_binary,
         });
       } catch (error) {
-        manualLogger.error("Error in /convert-document endpoint:", error);
+        logger.error(error, "Error in /convert-document endpoint");
         res.status(500).json({
           message: `Internal server error.`,
         });
@@ -97,17 +99,17 @@ export class Server {
 
   public listen() {
     this.serverInstance = this.app.listen(this.app.get("port"), () => {
-      manualLogger.info(`Plane Live server has started at port ${this.app.get("port")}`);
+      logger.info(`Plane Live server has started at port ${this.app.get("port")}`);
     });
   }
 
   public async destroy() {
     // Close the HocusPocus server WebSocket connections
     await this.hocuspocusServer.destroy();
-    manualLogger.info("HocusPocus server WebSocket connections closed gracefully.");
+    logger.info("HocusPocus server WebSocket connections closed gracefully.");
     // Close the Express server
     this.serverInstance.close(() => {
-      manualLogger.info("Express server closed gracefully.");
+      logger.info("Express server closed gracefully.");
       process.exit(1);
     });
   }
@@ -117,15 +119,15 @@ const server = new Server();
 server.listen();
 
 // Graceful shutdown on unhandled rejection
-process.on("unhandledRejection", async (err: any) => {
-  manualLogger.info("Unhandled Rejection: ", err);
-  manualLogger.info(`UNHANDLED REJECTION! 💥 Shutting down...`);
+process.on("unhandledRejection", async (err) => {
+  logger.error(err, "Unhandled Rejection");
+  logger.error(`UNHANDLED REJECTION! 💥 Shutting down...`);
   await server.destroy();
 });
 
 // Graceful shutdown on uncaught exception
-process.on("uncaughtException", async (err: any) => {
-  manualLogger.info("Uncaught Exception: ", err);
-  manualLogger.info(`UNCAUGHT EXCEPTION! 💥 Shutting down...`);
+process.on("uncaughtException", async (err) => {
+  logger.error(err, "Uncaught Exception");
+  logger.error(`UNCAUGHT EXCEPTION! 💥 Shutting down...`);
   await server.destroy();
 });

@@ -1,28 +1,26 @@
+import { pino } from "pino";
 import { pinoHttp } from "pino-http";
 
-const transport = {
-  target: "pino-pretty",
-  options: {
-    colorize: true,
-  },
-};
-
-const hooks = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  logMethod(inputArgs: any, method: any): any {
-    if (inputArgs.length >= 2) {
-      const arg1 = inputArgs.shift();
-      const arg2 = inputArgs.shift();
-      return method.apply(this, [arg2, arg1, ...inputArgs]);
-    }
-    return method.apply(this, inputArgs);
-  },
-};
-
-export const logger = pinoHttp({
+export const logger = pino();
+export const httpLogger = pinoHttp({
+  logger,
   level: "info",
-  transport: transport,
-  hooks: hooks,
+  transport: {
+    target: "pino-pretty",
+    options: {
+      colorize: true,
+    },
+  },
+  hooks: {
+    logMethod(inputArgs: any, method: any): any {
+      if (inputArgs.length >= 2) {
+        const arg1 = inputArgs.shift();
+        const arg2 = inputArgs.shift();
+        return method.apply(this, [arg2, arg1, ...inputArgs]);
+      }
+      return method.apply(this, inputArgs);
+    },
+  },
   serializers: {
     req(req) {
       return `${req.method} ${req.url}`;
@@ -35,5 +33,3 @@ export const logger = pinoHttp({
     },
   },
 });
-
-export const manualLogger: typeof logger.logger = logger.logger;

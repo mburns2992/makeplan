@@ -32,14 +32,19 @@
     },
     "check:types": {
       "dependsOn": ["^build"],
-      "cache": false
+      "cache": true,
+      "inputs": ["**/*.{ts,tsx,js,jsx,json}", "tsconfig.json", "tsconfig.*.json", "!**/.next/**", "!**/dist/**"],
+      "outputs": []
     },
     "check:lint": {
-      "cache": false,
-      "inputs": ["**/*", "!**/.next/**", "!**/dist/**"]
+      "cache": true,
+      "inputs": ["**/*", "!**/.next/**", "!**/dist/**"],
+      "outputs": []
     },
     "check:format": {
-      "cache": false
+      "cache": true,
+      "inputs": ["**/*.{ts,tsx,md,json,css,scss}", "!**/.next/**", "!**/dist/**"],
+      "outputs": []
     },
     "check": {
       "dependsOn": ["check:format", "check:lint", "check:types"],
