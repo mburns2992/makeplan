@@ -4,7 +4,7 @@ import { useState } from "react";
 // ui
 import { Button, TOAST_TYPE, setToast, Dialog, EModalWidth } from "@plane/ui";
 // hooks
-import { useModule } from "@/hooks/store";
+import { useModule } from "@/hooks/store/use-module";
 import { useAppRouter } from "@/hooks/use-app-router";
 
 type Props = {

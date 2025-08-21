@@ -3,6 +3,7 @@ import React from "react";
 import { Dialog } from "../dialog";
 // helpers
 import { cn } from "../utils";
+
 // constants
 import { EModalPosition, EModalWidth } from "./constants";
 

@@ -5,11 +5,11 @@ import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import { AlertCircle, Search, X } from "lucide-react";
 import { EIssuesStoreType } from "@plane/types";
-// hooks
 // ui
-//icons
 import { ContrastIcon, TransferIcon, TOAST_TYPE, setToast, Dialog, EModalWidth } from "@plane/ui";
-import { useCycle, useIssues } from "@/hooks/store";
+// hooks
+import { useCycle } from "@/hooks/store/use-cycle";
+import { useIssues } from "@/hooks/store/use-issues";
 //icons
 // constants
 

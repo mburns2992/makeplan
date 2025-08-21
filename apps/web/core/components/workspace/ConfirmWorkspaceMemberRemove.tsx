@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { observer } from "mobx-react";
 import { AlertTriangle } from "lucide-react";
 import { Button, Dialog, EModalWidth } from "@plane/ui";
-import { useUser } from "@/hooks/store";
+import { useUser } from "@/hooks/store/user";
 import { Props } from "./confirm-workspace-member-remove";
 
 export const ConfirmWorkspaceMemberRemove: React.FC<Props> = observer((props) => {

@@ -8,8 +8,8 @@ import { TDeDupeIssue, TIssue } from "@plane/types";
 // ui
 import { Button, TOAST_TYPE, setToast, Dialog, EModalWidth } from "@plane/ui";
 // hooks
-import { useProject } from "@/hooks/store";
 import { useIssues } from "@/hooks/store/use-issues";
+import { useProject } from "@/hooks/store/use-project";
 
 type Props = {
   data?: TIssue | TDeDupeIssue;

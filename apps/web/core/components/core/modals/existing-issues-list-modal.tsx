@@ -15,11 +15,12 @@ import { generateWorkItemLink, getTabIndex } from "@plane/utils";
 import useDebounce from "@/hooks/use-debounce";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // plane web components
-import { IssueIdentifier } from "@/plane-web/components/issues";
+import { IssueIdentifier } from "@/plane-web/components/issues/issue-details/issue-identifier";
 // services
 import { ProjectService } from "@/services/project";
 // components
 import { IssueSearchModalEmptyState } from "./issue-search-modal-empty-state";
+import { filter } from "lodash";
 
 type Props = {
   workspaceSlug: string | undefined;
