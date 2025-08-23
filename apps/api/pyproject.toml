@@ -31,7 +31,7 @@ exclude = [
 ]
 
 # Same as Black.
-line-length = 88
+line-length = 120
 indent-width = 4
 
 [tool.ruff.format]
@@ -86,7 +86,7 @@ ban-relative-imports = "parents"
 
 [tool.ruff.lint.pycodestyle]
 ignore-overlong-task-comments = true
-max-doc-length = 88
+max-doc-length = 120
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

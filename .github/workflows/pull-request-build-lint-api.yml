@@ -4,7 +4,14 @@ on:
   workflow_dispatch:
   pull_request:
     branches: ["preview"]
-    types: ["opened", "synchronize", "ready_for_review", "review_requested", "reopened"]
+    types:
+      [
+        "opened",
+        "synchronize",
+        "ready_for_review",
+        "review_requested",
+        "reopened",
+      ]
     paths:
       - "apps/api/**"
 
@@ -21,7 +28,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
+          python-version: "3.12"
       - name: Install Pylint
         run: python -m pip install ruff
       - name: Install API Dependencies

@@ -287,7 +287,10 @@ class ProjectMemberViewSet(BaseViewSet):
         ):
             return Response(
                 {
-                    "error": "You cannot leave the project as your the only admin of the project you will have to either delete the project or create an another admin"
+                    "error": (
+                        "You cannot leave the project as your the only admin of the project you will have to either "
+                        "delete the project or create an another admin"
+                    )
                 },
                 status=status.HTTP_400_BAD_REQUEST,
             )

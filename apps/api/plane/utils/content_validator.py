@@ -233,9 +233,9 @@ def validate_json_content(json_content):
         else:
             return False, "JSON description must be a valid object"
 
-    except (TypeError, ValueError) as e:
+    except (TypeError, ValueError):
         return False, "Invalid JSON structure"
-    except Exception as e:
+    except Exception:
         return False, "Failed to validate JSON content"
 
     return True, None
