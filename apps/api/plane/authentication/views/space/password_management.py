@@ -130,7 +130,10 @@ class ResetPasswordSpaceEndpoint(View):
                     error_code=AUTHENTICATION_ERROR_CODES["INVALID_PASSWORD"],
                     error_message="INVALID_PASSWORD",
                 )
-                url = f"{base_host(request=request, is_space=True)}/accounts/reset-password/?{urlencode(exc.get_error_dict())}"
+                url = (
+                    f"{base_host(request=request, is_space=True)}"
+                    f"/accounts/reset-password/?{urlencode(exc.get_error_dict())}"
+                )
                 return HttpResponseRedirect(url)
 
             # Check the password complexity
@@ -140,7 +143,10 @@ class ResetPasswordSpaceEndpoint(View):
                     error_code=AUTHENTICATION_ERROR_CODES["INVALID_PASSWORD"],
                     error_message="INVALID_PASSWORD",
                 )
-                url = f"{base_host(request=request, is_space=True)}/accounts/reset-password/?{urlencode(exc.get_error_dict())}"
+                url = (
+                    f"{base_host(request=request, is_space=True)}"
+                    f"/accounts/reset-password/?{urlencode(exc.get_error_dict())}"
+                )
                 return HttpResponseRedirect(url)
 
             # set_password also hashes the password that the user will get
@@ -154,5 +160,8 @@ class ResetPasswordSpaceEndpoint(View):
                 error_code=AUTHENTICATION_ERROR_CODES["EXPIRED_PASSWORD_TOKEN"],
                 error_message="EXPIRED_PASSWORD_TOKEN",
             )
-            url = f"{base_host(request=request, is_space=True)}/accounts/reset-password/?{urlencode(exc.get_error_dict())}"
+            url = (
+                f"{base_host(request=request, is_space=True)}"
+                f"/accounts/reset-password/?{urlencode(exc.get_error_dict())}"
+            )
             return HttpResponseRedirect(url)

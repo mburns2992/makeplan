@@ -22,8 +22,14 @@ class SignOutAuthSpaceEndpoint(View):
             user.save()
             # Log the user out
             logout(request)
-            url = f"{base_host(request=request, is_space=True)}{str(validate_next_path(next_path)) if next_path else ''}"
+            url = (
+                f"{base_host(request=request, is_space=True)}"
+                f"{str(validate_next_path(next_path)) if next_path else ''}"
+            )
             return HttpResponseRedirect(url)
         except Exception:
-            url = f"{base_host(request=request, is_space=True)}{str(validate_next_path(next_path)) if next_path else ''}"
+            url = (
+                f"{base_host(request=request, is_space=True)}"
+                f"{str(validate_next_path(next_path)) if next_path else ''}"
+            )
             return HttpResponseRedirect(url)

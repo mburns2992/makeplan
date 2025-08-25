@@ -594,7 +594,10 @@ class CycleDateCheckEndpoint(BaseAPIView):
         if cycles.exists():
             return Response(
                 {
-                    "error": "You have a cycle already on the given dates, if you want to create a draft cycle you can do that by removing dates",
+                    "error": (
+                        "You have a cycle already on the given dates, if you want to "
+                        "create a draft cycle you can do that by removing dates"
+                    ),
                     "status": False,
                 }
             )
@@ -1291,10 +1294,10 @@ class CycleAnalyticsEndpoint(BaseAPIView):
             )
 
         # this will tell whether the issues were transferred to the new cycle
-        """ 
+        """
         if the issues were transferred to the new cycle, then the progress_snapshot will be present
         return the progress_snapshot data in the analytics for each date
-            
+
         else issues were not transferred to the new cycle then generate the stats from the cycle isssue bridge tables
         """
 

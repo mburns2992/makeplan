@@ -171,7 +171,10 @@ class CycleListCreateAPIEndpoint(BaseAPIView):
     @cycle_docs(
         operation_id="list_cycles",
         summary="List cycles",
-        description="Retrieve all cycles in a project. Supports filtering by cycle status like current, upcoming, completed, or draft.",
+        description=(
+            "Retrieve all cycles in a project. Supports filtering by cycle status like "
+            "current, upcoming, completed, or draft."
+        ),
         parameters=[
             CURSOR_PARAMETER,
             PER_PAGE_PARAMETER,
@@ -289,7 +292,10 @@ class CycleListCreateAPIEndpoint(BaseAPIView):
     @cycle_docs(
         operation_id="create_cycle",
         summary="Create cycle",
-        description="Create a new development cycle with specified name, description, and date range. Supports external ID tracking for integration purposes.",
+        description=(
+            "Create a new development cycle with specified name, description, and date range. "
+            "Supports external ID tracking for integration purposes."
+        ),
         request=OpenApiRequest(
             request=CycleCreateSerializer,
             examples=[CYCLE_CREATE_EXAMPLE],
@@ -487,7 +493,10 @@ class CycleDetailAPIEndpoint(BaseAPIView):
     @cycle_docs(
         operation_id="update_cycle",
         summary="Update cycle",
-        description="Modify an existing cycle's properties like name, description, or date range. Completed cycles can only have their sort order changed.",
+        description=(
+            "Modify an existing cycle's properties like name, description, or date range. "
+            "Completed cycles can only have their sort order changed."
+        ),
         request=OpenApiRequest(
             request=CycleUpdateSerializer,
             examples=[CYCLE_UPDATE_EXAMPLE],
@@ -773,7 +782,10 @@ class CycleArchiveUnarchiveAPIEndpoint(BaseAPIView):
     @cycle_docs(
         operation_id="archive_cycle",
         summary="Archive cycle",
-        description="Move a completed cycle to archived status for historical tracking. Only cycles that have ended can be archived.",
+        description=(
+            "Move a completed cycle to archived status for historical tracking. "
+            "Only cycles that have ended can be archived."
+        ),
         request={},
         responses={
             204: ARCHIVED_RESPONSE,
@@ -931,7 +943,10 @@ class CycleIssueListCreateAPIEndpoint(BaseAPIView):
     @cycle_docs(
         operation_id="add_cycle_work_items",
         summary="Add Work Items to Cycle",
-        description="Assign multiple work items to a cycle. Automatically handles bulk creation and updates with activity tracking.",
+        description=(
+            "Assign multiple work items to a cycle. "
+            "Automatically handles bulk creation and updates with activity tracking."
+        ),
         request=OpenApiRequest(
             request=CycleIssueRequestSerializer,
             examples=[CYCLE_ISSUE_REQUEST_EXAMPLE],
@@ -1154,7 +1169,10 @@ class TransferCycleIssueAPIEndpoint(BaseAPIView):
     @cycle_docs(
         operation_id="transfer_cycle_work_items",
         summary="Transfer cycle work items",
-        description="Move incomplete work items from the current cycle to a new target cycle. Captures progress snapshot and transfers only unfinished work items.",
+        description=(
+            "Move incomplete work items from the current cycle to a new target cycle. "
+            "Captures progress snapshot and transfers only unfinished work items."
+        ),
         request=OpenApiRequest(
             request=TransferCycleIssueRequestSerializer,
             examples=[TRANSFER_CYCLE_ISSUE_EXAMPLE],

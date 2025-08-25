@@ -83,7 +83,10 @@ class IntakeIssueListCreateAPIEndpoint(BaseAPIView):
     @intake_docs(
         operation_id="get_intake_work_items_list",
         summary="List intake work items",
-        description="Retrieve all work items in the project's intake queue. Returns paginated results when listing all intake work items.",
+        description=(
+            "Retrieve all work items in the project's intake queue. "
+            "Returns paginated results when listing all intake work items."
+        ),
         parameters=[
             WORKSPACE_SLUG_PARAMETER,
             PROJECT_ID_PARAMETER,
@@ -119,7 +122,10 @@ class IntakeIssueListCreateAPIEndpoint(BaseAPIView):
     @intake_docs(
         operation_id="create_intake_work_item",
         summary="Create intake work item",
-        description="Submit a new work item to the project's intake queue for review and triage. Automatically creates the work item with default triage state and tracks activity.",
+        description=(
+            "Submit a new work item to the project's intake queue for review and triage. "
+            "Automatically creates the work item with default triage state and tracks activity."
+        ),
         parameters=[
             WORKSPACE_SLUG_PARAMETER,
             PROJECT_ID_PARAMETER,
@@ -275,7 +281,10 @@ class IntakeIssueDetailAPIEndpoint(BaseAPIView):
     @intake_docs(
         operation_id="update_intake_work_item",
         summary="Update intake work item",
-        description="Modify an existing intake work item's properties or status for triage processing. Supports status changes like accept, reject, or mark as duplicate.",
+        description=(
+            "Modify an existing intake work item's properties or status for triage processing. "
+            "Supports status changes like accept, reject, or mark as duplicate."
+        ),
         parameters=[
             WORKSPACE_SLUG_PARAMETER,
             PROJECT_ID_PARAMETER,
@@ -468,7 +477,10 @@ class IntakeIssueDetailAPIEndpoint(BaseAPIView):
     @intake_docs(
         operation_id="delete_intake_work_item",
         summary="Delete intake work item",
-        description="Permanently remove an intake work item from the triage queue. Also deletes the underlying work item if it hasn't been accepted yet.",
+        description=(
+            "Permanently remove an intake work item from the triage queue. "
+            "Also deletes the underlying work item if it hasn't been accepted yet."
+        ),
         parameters=[
             WORKSPACE_SLUG_PARAMETER,
             PROJECT_ID_PARAMETER,

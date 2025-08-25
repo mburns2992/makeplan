@@ -30,12 +30,10 @@ from rest_framework.response import Response
 # drf-spectacular imports
 from drf_spectacular.utils import (
     extend_schema,
-    OpenApiParameter,
     OpenApiResponse,
     OpenApiExample,
     OpenApiRequest,
 )
-from drf_spectacular.types import OpenApiTypes
 
 # Module imports
 from plane.api.serializers import (
@@ -99,7 +97,6 @@ from plane.utils.openapi import (
     EXTERNAL_ID_PARAMETER,
     EXTERNAL_SOURCE_PARAMETER,
     ORDER_BY_PARAMETER,
-    SEARCH_PARAMETER,
     SEARCH_PARAMETER_REQUIRED,
     LIMIT_PARAMETER,
     WORKSPACE_SEARCH_PARAMETER,
@@ -272,7 +269,10 @@ class IssueListCreateAPIEndpoint(BaseAPIView):
     @work_item_docs(
         operation_id="list_work_items",
         summary="List work items",
-        description="Retrieve a paginated list of all work items in a project. Supports filtering, ordering, and field selection through query parameters.",
+        description=(
+            "Retrieve a paginated list of all work items in a project. "
+            "Supports filtering, ordering, and field selection through query parameters."
+        ),
         parameters=[
             CURSOR_PARAMETER,
             PER_PAGE_PARAMETER,
@@ -582,7 +582,10 @@ class IssueDetailAPIEndpoint(BaseAPIView):
     @work_item_docs(
         operation_id="put_work_item",
         summary="Update or create work item",
-        description="Update an existing work item identified by external ID and source, or create a new one if it doesn't exist. Requires external_id and external_source parameters for identification.",
+        description=(
+            "Update an existing work item identified by external ID and source, or create a new one "
+            "if it doesn't exist. Requires external_id and external_source parameters for identification."
+        ),
         request=OpenApiRequest(
             request=IssueSerializer,
             examples=[ISSUE_UPSERT_EXAMPLE],
@@ -720,7 +723,10 @@ class IssueDetailAPIEndpoint(BaseAPIView):
     @work_item_docs(
         operation_id="update_work_item",
         summary="Partially update work item",
-        description="Partially update an existing work item with the provided fields. Supports external ID validation to prevent conflicts.",
+        description=(
+            "Partially update an existing work item with the provided fields. "
+            "Supports external ID validation to prevent conflicts."
+        ),
         parameters=[
             PROJECT_ID_PARAMETER,
         ],
@@ -794,7 +800,10 @@ class IssueDetailAPIEndpoint(BaseAPIView):
     @work_item_docs(
         operation_id="delete_work_item",
         summary="Delete work item",
-        description="Permanently delete an existing work item from the project. Only admins or the item creator can perform this action.",
+        description=(
+            "Permanently delete an existing work item from the project. "
+            "Only admins or the item creator can perform this action."
+        ),
         parameters=[
             PROJECT_ID_PARAMETER,
         ],

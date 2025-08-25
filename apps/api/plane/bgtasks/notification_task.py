@@ -87,7 +87,8 @@ def extract_mentions_as_subscribers(project_id, issue_id, mentions):
     bulk_mention_subscribers = []
 
     for mention_id in mentions:
-        # If the particular mention has not already been subscribed to the issue, he must be sent the mentioned notification
+        # If the particular mention has not already been subscribed to the issue,
+        # he must be sent the mentioned notification
         if (
             not IssueSubscriber.objects.filter(
                 issue_id=issue_id, subscriber_id=mention_id, project_id=project_id
@@ -303,11 +304,13 @@ def notifications(
             """
             We will not send subscription activity notification to the below mentioned user sets
             - Those who have been newly mentioned in the issue description, we will send mention notification to them.
-            - When the activity is a comment_created and there exist a mention in the comment, then we have to send the "mention_in_comment" notification
-            - When the activity is a comment_updated and there exist a mention change, then also we have to send the "mention_in_comment" notification
+            - When the activity is a comment_created and there exist a mention in the comment,
+              then we have to send the "mention_in_comment" notification
+            - When the activity is a comment_updated and there exist a mention change,
+              then also we have to send the "mention_in_comment" notification
             """
 
-            # ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- #
+            # ------------------------------------------------------------ #
             issue_subscribers = list(
                 IssueSubscriber.objects.filter(
                     project_id=project_id,
@@ -502,7 +505,7 @@ def notifications(
                             )
                         )
 
-            # ----------------------------------------------------------------------------------------------------------------- #
+            # ------------------------------------------------------------ #
 
             # Add Mentioned as Issue Subscribers
             IssueSubscriber.objects.bulk_create(
@@ -528,7 +531,10 @@ def notifications(
                         notification = create_mention_notification(
                             project=project,
                             issue=issue,
-                            notification_comment=f"{actor.display_name} has mentioned you in a comment in issue {issue.name}",
+                            notification_comment=(
+                                f"{actor.display_name} has mentioned you in a comment "
+                                f"in issue {issue.name}"
+                            ),
                             actor_id=actor_id,
                             mention_id=mention_id,
                             issue_id=issue_id,
@@ -763,7 +769,8 @@ def notifications(
                                 )
                             bulk_notifications.append(notification)
 
-            # save new mentions for the particular issue and remove the mentions that has been deleted from the description
+            # save new mentions for the particular issue and remove the mentions that
+            # has been deleted from the description
             update_mentions_for_issue(
                 issue=issue,
                 project=project,

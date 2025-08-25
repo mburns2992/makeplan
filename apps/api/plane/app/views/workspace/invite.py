@@ -113,7 +113,10 @@ class WorkspaceInvitationsViewset(BaseViewSet):
             except ValidationError:
                 return Response(
                     {
-                        "error": f"Invalid email - {email} provided a valid email address is required to send the invite"
+                        "error": (
+                            f"Invalid email - {email} provided a valid email address is required to "
+                            "send the invite"
+                        )
                     },
                     status=status.HTTP_400_BAD_REQUEST,
                 )

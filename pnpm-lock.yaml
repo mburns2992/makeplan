@@ -148,9 +148,18 @@ importers:
       '@plane/editor':
         specifier: workspace:*
         version: link:../../packages/editor
+      '@plane/hooks':
+        specifier: workspace:*
+        version: link:../../packages/hooks
       '@plane/types':
         specifier: workspace:*
         version: link:../../packages/types
+      '@plane/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      '@plane/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
       '@tiptap/core':
         specifier: ^2.22.3
         version: 2.26.1(@tiptap/pm@2.26.1)
